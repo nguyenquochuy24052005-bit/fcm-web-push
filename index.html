@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>FCM Web Push Demo</title>
+
+  <!-- favicon rỗng để tránh log 404 trong console -->
+  <link rel="icon" href="data:,">
+
+  <style>
+    /* ===== STYLE TOAST THÔNG BÁO NGẮN ===== */
+    #toast {
+      position: fixed;       /* luôn nằm cố định trên màn hình */
+      right: 10px;           /* cách cạnh phải 10px */
+      bottom: 10px;          /* cách cạnh dưới 10px */
+      background: #333;      /* nền đen */
+      color: #fff;           /* chữ trắng */
+      padding: 8px 12px;     /* khoảng cách trong */
+      border-radius: 6px;    /* bo góc */
+      display: none;         /* mặc định ẩn */
+    }
+    #toast.show { display: block; } /* khi thêm class show thì hiện ra */
+  </style>
+</head>
+<body>
+  <!-- TIÊU ĐỀ CHÍNH -->
+  <h1>FCM Web Push Demo</h1>
+
+  <!-- NÚT BẤM ĐỂ XIN QUYỀN NHẬN THÔNG BÁO -->
+  <!-- onclick gọi hàm requestPermission() được định nghĩa trong main.js -->
+  <button onclick="requestPermission()">Xin quyền nhận thông báo</button>
+
+  <!-- KHUNG HIỂN THỊ TOAST -->
+  <div id="toast"></div>
+
+  <!-- NẠP THƯ VIỆN FIREBASE (compat để có biến global 'firebase') -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+
+  <!-- NẠP FILE CONFIG (chứa firebaseConfig) -->
+  <script src="firebase-config.js"></script>
+
+  <!-- NẠP CODE CHÍNH (main.js) -->
+  <script src="main.js"></script>
+</body>
+</html>
